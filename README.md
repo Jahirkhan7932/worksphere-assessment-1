@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorkSphere - Assessment 01: Frontend Architecture
 
-## Getting Started
+## Setup Instructions
+1. Navigate to the frontend root folder (where `package.json` is located).
+2. Run `npm install` to install dependencies.
+3. Run `npm run dev` to start the development server.
+4. Open `http://localhost:3000` in your browser.
 
-First, run the development server:
+## How to Test the App (Evidence)
+1. Go to `http://localhost:3000/login`.
+2. Click "Login as Platform Admin" or "Login as Org Owner".
+3. Notice that you are redirected to your specific dashboard (`/platform` or `/org`).
+4. **Security Test:** Try to manually type the other URL (e.g., if logged in as Admin, type `/org`). The middleware will block you and redirect you back to your own dashboard.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Design Decisions
+- **Role-Based Routing:** The app uses Next.js Route Groups `(platform)` and `(org)` to separate layouts based on user roles.
+- **Middleware over Layout Checks:** Route protection is handled in `middleware.ts` rather than inside the layout files. In Next.js App Router, layouts and pages render in parallel; a redirect in a layout does not prevent the page from rendering server-side. Middleware runs *before* the request reaches the page, ensuring true security.
+- **Server vs Client Components:** Layouts and dashboards are Server Components for security and performance. The Login page is a Client Component (`'use client'`) because it requires `useRouter` and browser APIs to set cookies.
+- **Testing:** We use Vitest for unit testing the role layout logic.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Automated Tests
+Run `npx vitest run` to see the tests for the `getLayoutForRole` utility function pass. (3 tests covering success and boundary cases).
