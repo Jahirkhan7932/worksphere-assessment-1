@@ -5,6 +5,8 @@ import orgRoutes from './routes/organization.routes';
 import authRoutes from './routes/auth.routes'; // ADDED THIS
 import './utils/queue'; // Initialize the worker
 import integrationRoutes from './routes/integration.routes'; 
+import swaggerUi from 'swagger-ui-express'; // ADD THIS
+import { swaggerSpec } from './swagger'; // ADD THIS
 
 dotenv.config();
 
@@ -23,6 +25,9 @@ app.use('/api/v1/organizations', orgRoutes);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/organizations', orgRoutes);
 app.use('/api/v1/integrations', integrationRoutes)
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec)); // ADD THIS
+
+app.use('/api/v1/auth', authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
