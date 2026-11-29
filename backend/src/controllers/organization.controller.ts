@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { notificationQueue } from '../utils/queue'; // Import the queue
 
 // Define the shape of our data to satisfy TypeScript
 type Organization = {
@@ -42,5 +43,28 @@ export const OrganizationController = {
       status: 'success',
       data: newOrg
     });
-  }
+  },
+
+  // POST /api/v1/organizations/notify (For Assessment 07)
+  testNotification: async (req: Request, res: Response) => {
+    const { taskId, shouldFail } = req.body;
+    
+    try {
+      // Add a job to the background queue
+      const job = await notificationQueue.add('send-email', {
+        taskId: taskId || 'task-123',
+        shouldFail: shouldFail || false, // If true, the worker will throw an error to test retries
+      });
+
+      res.status(202).json({
+        status: 'success',
+        message: `Job ${job.id} added to queue successfully.`,
+      });
+    } catch (error) {
+      res.status(500).json({
+        status: 'error',
+        message: 'Failed to add job to queue.',
+      });
+    }
+  },
 };

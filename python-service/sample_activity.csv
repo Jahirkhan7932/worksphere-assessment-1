@@ -1,0 +1,5 @@
+task_id,project_id,assignee,status,due_date,completed_date
+T1,P1,Alice,todo,2026-11-25,
+T2,P1,Bob,done,2026-11-20,2026-11-19
+T3,P2,Alice,in_progress,2026-11-28,
+T4,P2,Charlie,done,2026-11-10,2026-11-15
